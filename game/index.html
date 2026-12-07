@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Void Cartographer</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="map-canvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header id="hud" class="hud">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i></span>
+      <div class="brand-copy">
+        <div class="brand-title">VOID CARTOGRAPHER</div>
+        <div class="brand-sub">DEEP SURVEY / SECTOR 7</div>
+      </div>
+    </div>
+
+    <div class="readouts">
+      <div class="readout fuel-readout">
+        <div class="readout-line">
+          <span class="label">FUEL</span>
+          <span class="value amber" id="hud-fuel">86</span>
+        </div>
+        <div class="fuel-track"><i id="hud-fuel-bar"></i></div>
+      </div>
+      <div class="readout">
+        <span class="label">ALLOY</span>
+        <span class="value amber" id="hud-alloy">14</span>
+      </div>
+      <div class="readout">
+        <span class="label">DATA</span>
+        <span class="value amber" id="hud-data">6</span>
+      </div>
+      <div class="readout hull-readout">
+        <div class="readout-line">
+          <span class="label">HULL</span>
+          <span class="value" id="hud-hull">100</span>
+        </div>
+        <div class="hull-track"><i id="hud-hull-bar"></i></div>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <div class="readout turn-readout">
+        <span class="label">TURN</span>
+        <span class="value" id="hud-turn">00</span>
+      </div>
+      <div class="current-readout">
+        <span class="label">CURRENT SYSTEM</span>
+        <span class="current-name" id="hud-system">NYX GATE</span>
+      </div>
+    </div>
+  </header>
+
+  <aside id="sidebar" class="sidebar">
+    <section class="panel objective-card">
+      <div class="obj-top">
+        <span class="kicker">MISSION 01</span>
+        <span class="obj-state" id="obj-state">ACTIVE</span>
+      </div>
+      <h2 class="obj-title">THE BEACON</h2>
+      <p class="obj-text" id="obj-text">Chart 12 bodies to triangulate the beacon signal.</p>
+      <div class="progress-track"><i id="obj-bar"></i></div>
+      <div class="obj-meta">
+        <span id="obj-count">1 / 12 BODIES</span>
+        <span id="obj-pct">8%</span>
+      </div>
+    </section>
+
+    <section class="panel log-panel">
+      <div class="log-head">
+        <div>
+          <h2 class="log-title">SHIP LOG</h2>
+          <span class="kicker">EXPEDITION RECORD</span>
+        </div>
+        <div class="charted">
+          <span class="charted-value" id="charted-count">1 / 18</span>
+          <span class="charted-label">CHARTED</span>
+        </div>
+      </div>
+      <div class="log-rule"></div>
+      <div class="log-list" id="log-list"></div>
+      <div class="log-foot">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>LIVE TELEMETRY</span>
+        <span class="log-signal" id="log-signal">NOMINAL</span>
+      </div>
+    </section>
+  </aside>
+
+  <section id="system-panel" class="panel system-panel">
+    <header class="system-head">
+      <div>
+        <span class="kicker">LOCAL SYSTEM</span>
+        <h2 class="system-title" id="system-title">NYX GATE</h2>
+      </div>
+      <span class="tag" id="system-tag">SCANNED</span>
+    </header>
+    <div class="system-stage">
+      <canvas id="system-canvas" aria-label="Local system bodies"></canvas>
+    </div>
+    <footer class="system-foot">
+      <span class="body-pick" id="body-pick">BODY 1 / 3</span>
+      <span class="system-detail" id="system-detail">NYX GATE b · ICE MOON</span>
+    </footer>
+    <div class="system-hint">1–4 SELECT · SPACE SCAN · F REFUEL</div>
+  </section>
+
+  <footer id="hintbar" class="hintbar">
+    <span><kbd>WASD</kbd><span class="hint-sep">/</span><kbd>ARROWS</kbd> select lane</span>
+    <span><kbd>ENTER</kbd> jump</span>
+    <span><kbd>1–4</kbd> body</span>
+    <span><kbd>SPACE</kbd> scan</span>
+    <span><kbd>F</kbd> refuel</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="ending" class="ending" aria-hidden="true">
+    <div class="ending-panel">
+      <div class="ending-kicker" id="ending-kicker">VOID CARTOGRAPHER</div>
+      <h1 class="ending-title" id="ending-title">BEACON FOUND</h1>
+      <p class="ending-sub" id="ending-sub">The signal resolves into a door.</p>
+      <div class="ending-stats" id="ending-stats"></div>
+      <div class="ending-restart"><kbd>R</kbd> PRESS R TO PLAY AGAIN</div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
