@@ -1,0 +1,6 @@
+In this repository, edit main.ts yourself, in your own words, with two additions:
+
+1. A console.log line near the top of the program's body that prints the entry's name and that it is packing the game, so a run of the program says what it is.
+2. Two or three short comment lines further down, in your own words, explaining what the program hands to the grader.
+
+Write the wording yourself: do not quote this message. Do not change any behaviour, do not touch any other file. Print only the file name.
